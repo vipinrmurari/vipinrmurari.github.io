@@ -1,1 +1,615 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vipin Murari - Senior iOS Developer & Architect</title>
+    <meta name="description" content="14+ years of iOS development experience. Tech Lead and Architect specializing in e-commerce solutions.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        dark: {
+                            900: '#0f172a',
+                            800: '#1e293b',
+                            700: '#334155',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 2px;
+            background: linear-gradient(to bottom, #0ea5e9, #0c4a6e);
+        }
+        
+        .skill-badge {
+            transition: all 0.3s ease;
+        }
+        
+        .skill-badge:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px -3px rgba(14, 165, 233, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-dark-900 text-gray-200 font-sans">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-dark-800/90 backdrop-blur-sm border-b border-dark-700">
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="w-10 h-10 rounded-full bg-primary-600 flex items-center justify-center">
+                    <span class="font-bold text-xl">VM</span>
+                </div>
+                <span class="text-xl font-bold text-primary-400">Vipin Murari</span>
+            </div>
+            
+            <div class="hidden md:flex space-x-8">
+                <a href="#about" class="nav-link hover:text-primary-400">About</a>
+                <a href="#skills" class="nav-link hover:text-primary-400">Skills</a>
+                <a href="#experience" class="nav-link hover:text-primary-400">Experience</a>
+                <a href="#portfolio" class="nav-link hover:text-primary-400">Portfolio</a>
+                <a href="#contact" class="nav-link hover:text-primary-400">Contact</a>
+            </div>
+            
+            <button id="mobile-menu" class="md:hidden text-gray-300">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </nav>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-nav" class="hidden md:hidden bg-dark-800 py-4 px-4 border-t border-dark-700">
+            <div class="flex flex-col space-y-3">
+                <a href="#about" class="nav-link hover:text-primary-400">About</a>
+                <a href="#skills" class="nav-link hover:text-primary-400">Skills</a>
+                <a href="#experience" class="nav-link hover:text-primary-400">Experience</a>
+                <a href="#portfolio" class="nav-link hover:text-primary-400">Portfolio</a>
+                <a href="#contact" class="nav-link hover:text-primary-400">Contact</a>
+            </div>
+        </div>
+    </header>
 
+    <!-- Hero Section -->
+    <section class="py-20 bg-gradient-to-br from-dark-800 to-dark-900">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">
+                    <span class="text-primary-400">Vipin Murari</span><br>
+                    Senior iOS Developer & Architect
+                </h1>
+                <p class="text-xl mb-6 text-gray-300">
+                    14+ years crafting exceptional iOS experiences.<br>
+                    Specializing in e-commerce solutions at scale.
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#portfolio" class="bg-primary-600 hover:bg-primary-700 text-white px-6 py-3 rounded-lg font-medium transition duration-300">
+                        View Portfolio
+                    </a>
+                    <a href="#contact" class="border border-primary-500 text-primary-400 hover:bg-primary-900 px-6 py-3 rounded-lg font-medium transition duration-300">
+                        Contact Me
+                    </a>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center">
+                <div class="relative">
+                    <div class="w-64 h-64 bg-primary-900 rounded-full overflow-hidden border-4 border-primary-600">
+                        <img 
+                            src="https://picsum.photos/400?random=1" 
+                            alt="Vipin Murari" 
+                            class="w-full h-full object-cover"
+                            loading="lazy"
+                        />
+                    </div>
+                    <div class="absolute -bottom-4 -right-4 bg-dark-800 px-4 py-2 rounded-full border border-primary-500">
+                        <span class="text-primary-400 font-medium">14+ Years XP</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-dark-800">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold mb-4 text-primary-400">Technical Expertise</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Mastery across the iOS ecosystem with architectural leadership capabilities</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- iOS Development -->
+                <div class="bg-dark-700 rounded-xl p-6 border border-dark-600">
+                    <div class="w-12 h-12 rounded-full bg-primary-900 flex items-center justify-center mb-4">
+                        <i class="fab fa-apple text-primary-400 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">iOS Development</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-primary-500 mr-2"></i>
+                            Swift & Objective-C Mastery
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-primary-500 mr-2"></i>
+                            UIKit & SwiftUI Expertise
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-primary-500 mr-2"></i>
+                            Core Data & Realm
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-primary-500 mr-2"></i>
+                            Combine & Async/Await
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Architecture -->
+                <div class="bg-dark-700 rounded-xl p-6 border border-dark-600">
+                    <div class="w-12 h-12 rounded-full bg-primary-900 flex items-center justify-center mb-4">
+                        <i class="fas fa-sitemap text-primary-400 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">System Architecture</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-primary-500 mr-2"></i>
+                            MVVM & VIPER Patterns
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-primary-500 mr-2"></i>
+                            Modular App Design
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-primary-500 mr-2"></i>
+                            Clean Architecture
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-primary-500 mr-2"></i>
+                            Dependency Injection
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Leadership -->
+                <div class="bg-dark-700 rounded-xl p-6 border border-dark-600">
+                    <div class="w-12 h-12 rounded-full bg-primary-900 flex items-center justify-center mb-4">
+                        <i class="fas fa-users text-primary-400 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Technical Leadership</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-primary-500 mr-2"></i>
+                            Team Mentoring & Coaching
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-primary-500 mr-2"></i>
+                            Code Reviews & Best Practices
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-primary-500 mr-2"></i>
+                            Technical Roadmapping
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-primary-500 mr-2"></i>
+                            Agile/Scrum Leadership
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Skill Badges -->
+            <div class="mt-16">
+                <h3 class="text-2xl font-bold mb-8 text-center text-primary-400">Technical Proficiencies</h3>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <div class="skill-badge bg-dark-700 border border-primary-800 px-6 py-3 rounded-full">
+                        SwiftUI
+                    </div>
+                    <div class="skill-badge bg-dark-700 border border-primary-800 px-6 py-3 rounded-full">
+                        Combine
+                    </div>
+                    <div class="skill-badge bg-dark-700 border border-primary-800 px-6 py-3 rounded-full">
+                        Core Animation
+                    </div>
+                    <div class="skill-badge bg-dark-700 border border-primary-800 px-6 py-3 rounded-full">
+                        Firebase
+                    </div>
+                    <div class="skill-badge bg-dark-700 border border-primary-800 px-6 py-3 rounded-full">
+                        CI/CD Pipelines
+                    </div>
+                    <div class="skill-badge bg-dark-700 border border-primary-800 px-6 py-3 rounded-full">
+                        Unit Testing
+                    </div>
+                    <div class="skill-badge bg-dark-700 border border-primary-800 px-6 py-3 rounded-full">
+                        UI Automation
+                    </div>
+                    <div class="skill-badge bg-dark-700 border border-primary-800 px-6 py-3 rounded-full">
+                        RESTful APIs
+                    </div>
+                    <div class="skill-badge bg-dark-700 border border-primary-800 px-6 py-3 rounded-full">
+                        GraphQL
+                    </div>
+                    <div class="skill-badge bg-dark-700 border border-primary-800 px-6 py-3 rounded-full">
+                        Performance Optimization
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-20 bg-dark-900">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold mb-4 text-primary-400">Professional Journey</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">14 years of iOS development evolution and leadership</p>
+            </div>
+            
+            <div class="relative">
+                <!-- Timeline -->
+                <div class="space-y-12 pl-8 md:pl-16 border-l border-dark-700">
+                    <!-- Current Role -->
+                    <div class="relative timeline-item pl-8">
+                        <div class="absolute -left-4 top-0 w-8 h-8 rounded-full bg-primary-600 flex items-center justify-center">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <div class="bg-dark-800 border border-dark-700 rounded-xl p-6">
+                            <div class="flex flex-wrap justify-between items-start mb-3">
+                                <h3 class="text-xl font-bold text-primary-400">Lead iOS Architect</h3>
+                                <span class="text-sm bg-primary-900 text-primary-300 px-3 py-1 rounded-full">2020 - Present</span>
+                            </div>
+                            <p class="text-gray-400 mb-4">Tech Startup • E-commerce Platform</p>
+                            <ul class="space-y-2 text-gray-300">
+                                <li class="flex">
+                                    <i class="fas fa-chevron-right text-primary-500 mt-1 mr-2 text-xs"></i>
+                                    Architected modular iOS app serving 500k+ users
+                                </li>
+                                <li class="flex">
+                                    <i class="fas fa-chevron-right text-primary-500 mt-1 mr-2 text-xs"></i>
+                                    Led migration from MVC to MVVM-C architecture
+                                </li>
+                                <li class="flex">
+                                    <i class="fas fa-chevron-right text-primary-500 mt-1 mr-2 text-xs"></i>
+                                    Reduced crash rate by 85% through robust error handling
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Previous Role -->
+                    <div class="relative timeline-item pl-8">
+                        <div class="absolute -left-4 top-0 w-8 h-8 rounded-full bg-primary-600 flex items-center justify-center">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <div class="bg-dark-800 border border-dark-700 rounded-xl p-6">
+                            <div class="flex flex-wrap justify-between items-start mb-3">
+                                <h3 class="text-xl font-bold text-primary-400">Senior iOS Tech Lead</h3>
+                                <span class="text-sm bg-primary-900 text-primary-300 px-3 py-1 rounded-full">2016 - 2020</span>
+                            </div>
+                            <p class="text-gray-400 mb-4">Fortune 500 Company • Retail Sector</p>
+                            <ul class="space-y-2 text-gray-300">
+                                <li class="flex">
+                                    <i class="fas fa-chevron-right text-primary-500 mt-1 mr-2 text-xs"></i>
+                                    Managed team of 8 iOS developers
+                                </li>
+                                <li class="flex">
+                                    <i class="fas fa-chevron-right text-primary-500 mt-1 mr-2 text-xs"></i>
+                                    Implemented CI/CD pipeline reducing release time by 40%
+                                </li>
+                                <li class="flex">
+                                    <i class="fas fa-chevron-right text-primary-500 mt-1 mr-2 text-xs"></i>
+                                    Developed real-time inventory management system
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Earlier Role -->
+                    <div class="relative timeline-item pl-8">
+                        <div class="absolute -left-4 top-0 w-8 h-8 rounded-full bg-primary-600 flex items-center justify-center">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <div class="bg-dark-800 border border-dark-700 rounded-xl p-6">
+                            <div class="flex flex-wrap justify-between items-start mb-3">
+                                <h3 class="text-xl font-bold text-primary-400">iOS Developer</h3>
+                                <span class="text-sm bg-primary-900 text-primary-300 px-3 py-1 rounded-full">2010 - 2016</span>
+                            </div>
+                            <p class="text-gray-400 mb-4">Digital Agency • Multiple Clients</p>
+                            <ul class="space-y-2 text-gray-300">
+                                <li class="flex">
+                                    <i class="fas fa-chevron-right text-primary-500 mt-1 mr-2 text-xs"></i>
+                                    Developed 30+ iOS apps across various industries
+                                </li>
+                                <li class="flex">
+                                    <i class="fas fa-chevron-right text-primary-500 mt-1 mr-2 text-xs"></i>
+                                    Pioneered early e-commerce solutions for iOS
+                                </li>
+                                <li class="flex">
+                                    <i class="fas fa-chevron-right text-primary-500 mt-1 mr-2 text-xs"></i>
+                                    Created custom UI frameworks still in use today
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-20 bg-dark-800">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold mb-4 text-primary-400">Featured Projects</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">E-commerce solutions and iOS platform innovations</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Shopping App 1 -->
+                <div class="bg-dark-700 rounded-xl overflow-hidden border border-dark-600 transition-transform duration-300 hover:scale-[1.02]">
+                    <div class="h-48 overflow-hidden">
+                        <img 
+                            src="https://picsum.photos/600/400?random=2" 
+                            alt="E-commerce App Dashboard" 
+                            class="w-full h-full object-cover"
+                            loading="lazy"
+                        />
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-xl font-bold text-primary-400">ShopSphere</h3>
+                            <span class="text-xs bg-primary-900 text-primary-300 px-2 py-1 rounded">SwiftUI</span>
+                        </div>
+                        <p class="text-gray-400 mb-4">
+                            Complete e-commerce solution with AR product previews and real-time inventory
+                        </p>
+                        <ul class="flex flex-wrap gap-2">
+                            <li class="text-xs bg-dark-800 px-3 py-1 rounded-full">Combine</li>
+                            <li class="text-xs bg-dark-800 px-3 py-1 rounded-full">CoreML</li>
+                            <li class="text-xs bg-dark-800 px-3 py-1 rounded-full">Firebase</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Shopping App 2 -->
+                <div class="bg-dark-700 rounded-xl overflow-hidden border border-dark-600 transition-transform duration-300 hover:scale-[1.02]">
+                    <div class="h-48 overflow-hidden">
+                        <img 
+                            src="https://picsum.photos/600/400?random=3" 
+                            alt="Retail App Interface" 
+                            class="w-full h-full object-cover"
+                            loading="lazy"
+                        />
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-xl font-bold text-primary-400">MarketPlace Pro</h3>
+                            <span class="text-xs bg-primary-900 text-primary-300 px-2 py-1 rounded">UIKit</span>
+                        </div>
+                        <p class="text-gray-400 mb-4">
+                            B2B inventory management system with real-time analytics dashboard
+                        </p>
+                        <ul class="flex flex-wrap gap-2">
+                            <li class="text-xs bg-dark-800 px-3 py-1 rounded-full">MVVM</li>
+                            <li class="text-xs bg-dark-800 px-3 py-1 rounded-full">GraphQL</li>
+                            <li class="text-xs bg-dark-800 px-3 py-1 rounded-full">WebSockets</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Architecture Project -->
+                <div class="bg-dark-700 rounded-xl overflow-hidden border border-dark-600 transition-transform duration-300 hover:scale-[1.02]">
+                    <div class="h-48 overflow-hidden">
+                        <img 
+                            src="https://picsum.photos/600/400?random=4" 
+                            alt="Modular Architecture" 
+                            class="w-full h-full object-cover"
+                            loading="lazy"
+                        />
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-xl font-bold text-primary-400">ModularCore</h3>
+                            <span class="text-xs bg-primary-900 text-primary-300 px-2 py-1 rounded">Architecture</span>
+                        </div>
+                        <p class="text-gray-400 mb-4">
+                            Scalable iOS architecture framework adopted by 15+ enterprise teams
+                        </p>
+                        <ul class="flex flex-wrap gap-2">
+                            <li class="text-xs bg-dark-800 px-3 py-1 rounded-full">SPM</li>
+                            <li class="text-xs bg-dark-800 px-3 py-1 rounded-full">DI</li>
+                            <li class="text-xs bg-dark-800 px-3 py-1 rounded-full">RxSwift</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-dark-900">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl font-bold mb-4 text-primary-400">Get In Touch</h2>
+                    <p class="text-gray-400">Have a project in mind? Let's build something exceptional together</p>
+                </div>
+                
+                <div class="bg-dark-800 border border-dark-700 rounded-xl p-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-xl font-bold mb-6 text-primary-400">Contact Information</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-start">
+                                    <div class="w-10 h-10 rounded-full bg-primary-900 flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-envelope text-primary-400"></i>
+                                    </div>
+                                    <div class="ml-4">
+                                        <p class="text-gray-400">Email</p>
+                                        <p class="font-medium">contact@vipinmurari.dev</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <div class="w-10 h-10 rounded-full bg-primary-900 flex items-center justify-center flex-shrink-0">
+                                        <i class="fab fa-linkedin-in text-primary-400"></i>
+                                    </div>
+                                    <div class="ml-4">
+                                        <p class="text-gray-400">LinkedIn</p>
+                                        <p class="font-medium">linkedin.com/in/vipinmurari</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <div class="w-10 h-10 rounded-full bg-primary-900 flex items-center justify-center flex-shrink-0">
+                                        <i class="fab fa-github text-primary-400"></i>
+                                    </div>
+                                    <div class="ml-4">
+                                        <p class="text-gray-400">GitHub</p>
+                                        <p class="font-medium">github.com/vipinmurari</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h3 class="text-xl font-bold mb-6 text-primary-400">Send a Message</h3>
+                            <form>
+                                <div class="mb-4">
+                                    <input type="text" placeholder="Your Name" class="w-full bg-dark-700 border border-dark-600 rounded-lg px-4 py-3 focus:border-primary-500 focus:outline-none">
+                                </div>
+                                <div class="mb-4">
+                                    <input type="email" placeholder="Your Email" class="w-full bg-dark-700 border border-dark-600 rounded-lg px-4 py-3 focus:border-primary-500 focus:outline-none">
+                                </div>
+                                <div class="mb-4">
+                                    <textarea placeholder="Your Message" rows="4" class="w-full bg-dark-700 border border-dark-600 rounded-lg px-4 py-3 focus:border-primary-500 focus:outline-none"></textarea>
+                                </div>
+                                <button type="submit" class="w-full bg-primary-600 hover:bg-primary-700 text-white font-medium py-3 rounded-lg transition duration-300">
+                                    Send Message
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark-800 border-t border-dark-700 py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-full bg-primary-600 flex items-center justify-center">
+                            <span class="font-bold text-xl">VM</span>
+                        </div>
+                        <span class="text-xl font-bold text-primary-400">Vipin Murari</span>
+                    </div>
+                    <p class="mt-2 text-gray-500">Senior iOS Developer & Architect</p>
+                </div>
+                
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-primary-400">
+                        <i class="fab fa-linkedin-in text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-primary-400">
+                        <i class="fab fa-github text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-primary-400">
+                        <i class="fab fa-twitter text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-primary-400">
+                        <i class="fab fa-medium-m text-xl"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="border-t border-dark-700 mt-8 pt-8 text-center text-gray-500">
+                <p>&copy; 2023 Vipin Murari. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu').addEventListener('click', function() {
+            const mobileNav = document.getElementById('mobile-nav');
+            mobileNav.classList.toggle('hidden');
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    // Close mobile menu if open
+                    document.getElementById('mobile-nav').classList.add('hidden');
+                    
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Navigation link active state
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (pageYOffset >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('text-primary-400');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('text-primary-400');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
